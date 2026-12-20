@@ -70,7 +70,7 @@ echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 
 ![Criação das wordlists](images/ambiente/06-criacao-wordlists.png)
 
-> As mesmas duas listas foram reaproveitadas tanto no ataque de FTP quanto no DVWA, pois já continham as duas credenciais reais necessárias (`msfadmin`/`msfadmin` para o FTP e `admin`/`password` para o DVWA) — não foi necessário criar wordlists novas para cada serviço.
+> As mesmas duas listas foram reaproveitadas tanto no ataque de FTP quanto no DVWA, pois já continham as duas credenciais reais necessárias (`msfadmin`/`msfadmin` para o FTP e `admin`/`password` para o DVWA) — não foi necessário criar wordlists novas para cada serviço. No repositório, elas estão salvas em [`wordlists/ftp/`](wordlists/ftp/) e [`wordlists/dvwa/`](wordlists/dvwa/), uma cópia em cada pasta, para manter a organização por cenário.
 
 ---
 
@@ -167,6 +167,8 @@ echo -e "password\nr12345\nWelcome123\nmsfadmin" > senhas_spray.txt
 
 ![Criação e conferência das wordlists do SMB](images/smb/10b-criacao-wordlists-smb.png)
 
+> No repositório, esses dois arquivos estão salvos em [`wordlists/smb/`](wordlists/smb/).
+
 ### Password Spraying
 
 Diferente do brute-force tradicional (muitas senhas em um usuário), o **password spraying** testa poucas senhas contra muitos usuários — técnica que gera menos ruído e tem menor chance de disparar bloqueios por tentativas excessivas.
@@ -239,8 +241,16 @@ msfadmin     Disk    Home Directories
 ```
 .
 ├── README.md
-├── users.txt                    # wordlist de usuários (FTP/DVWA)
-├── pass.txt                      # wordlist de senhas (FTP/DVWA)
+├── wordlists/
+│   ├── ftp/
+│   │   ├── users.txt              # wordlist de usuários (FTP)
+│   │   └── pass.txt                # wordlist de senhas (FTP)
+│   ├── dvwa/
+│   │   ├── users.txt              # wordlist de usuários (DVWA)
+│   │   └── pass.txt                # wordlist de senhas (DVWA)
+│   └── smb/
+│       ├── smb_users.txt          # wordlist de usuários (SMB, via enumeração)
+│       └── senhas_spray.txt        # wordlist de senhas (SMB, password spraying)
 └── images/
     ├── ambiente/                 # setup do laboratório, rede e reconhecimento
     │   ├── 00-visao-geral-virtualbox.png
