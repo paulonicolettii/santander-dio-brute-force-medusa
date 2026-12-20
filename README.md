@@ -143,7 +143,7 @@ medusa -h 192.168.56.101 -U users.txt -P pass.txt -M web-form \
 
 ---
 
-## 3️⃣ Password Spraying em SMB com Enumeração de Usuários
+## 3️⃣ Password Spraying e Abordagem Híbrida de Autenticação em SMB (com Enumeração de Usuários)
 
 ### Enumeração de usuários
 
