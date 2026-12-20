@@ -19,7 +19,7 @@ Projeto prático desenvolvido como desafio do curso de segurança ofensiva da **
 
 | Máquina | Sistema | IP (rede host-only) | Função |
 |---|---|---|---|
-| Kali Linux | Kali Linux (64-bit) | `192.168.56.10x` | Atacante |
+| Kali Linux | Kali Linux (64-bit) | `192.168.56.102` | Atacante |
 | Metasploitable 2 | Linux 2.6.24 (Ubuntu) | `192.168.56.101` | Alvo (FTP, DVWA, SMB) |
 
 **Configuração de rede:** VirtualBox, adaptador *Host-Only* (`VirtualBox Host-Only Ethernet Adapter`), isolando o laboratório de qualquer rede externa.
