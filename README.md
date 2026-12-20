@@ -165,6 +165,8 @@ echo -e "user\nmsfadmin\nservice" > smb_users.txt
 echo -e "password\nr12345\nWelcome123\nmsfadmin" > senhas_spray.txt
 ```
 
+![Criação e conferência das wordlists do SMB](images/smb/10b-criacao-wordlists-smb.png)
+
 ### Password Spraying
 
 Diferente do brute-force tradicional (muitas senhas em um usuário), o **password spraying** testa poucas senhas contra muitos usuários — técnica que gera menos ruído e tem menor chance de disparar bloqueios por tentativas excessivas.
@@ -259,6 +261,7 @@ msfadmin     Disk    Home Directories
     │   └── 09-login-dvwa-sucesso.png
     └── smb/                      # cenário 3: password spraying em SMB
         ├── 10-enumeracao-usuarios-smb.png
+        ├── 10b-criacao-wordlists-smb.png
         ├── 11-password-spraying-smb.png
         └── 12-acesso-smb-confirmado.png
 ```
