@@ -132,14 +132,7 @@ Durante a execução desse teste, foi identificado um comportamento particular d
 
 Ao investigar a causa, percebeu-se que o módulo `http` do Medusa (usado na sintaxe ensinada em aula, com as opções `PAGE:`, `FORM:` e `FAIL=` passadas separadamente) **não avalia corretamente a condição de falha de login em formulários web** — essa sintaxe é, na verdade, característica da ferramenta **Hydra**, e não a nativa do Medusa (que possui um módulo dedicado, `web-form`, com uma sintaxe própria combinando caminho, dados do formulário e condição de falha em um único parâmetro `FORM:`). Como o módulo `http` não reconheceu essas opções (confirmado pelos avisos `WARNING: Invalid method`), ele passou, em alguns momentos, a marcar tentativas erradas como bem-sucedidas (falso positivo).
 
-Optou-se por manter a sintaxe do comando conforme apresentada no curso, documentando esse comportamento como uma limitação observada da ferramenta/sintaxe utilizada — a credencial final identificada (`admin:password`) foi validada manualmente e está correta, mas o processo de automação, nesse cenário específico, não é 100% confiável sem o ajuste para o módulo `web-form` nativo do Medusa.
-
-**Recomendação para quem for reproduzir este laboratório:** utilizar o módulo correto do Medusa para formulários web, com a sintaxe:
-```bash
-medusa -h 192.168.56.101 -U users.txt -P pass.txt -M web-form \
-  -m FORM:'/dvwa/login.php:username=^USER^&password=^PASS^&Login=Login:F=Login failed' \
-  -t 6
-```
+Optou-se por manter a sintaxe do comando conforme apresentada no curso, documentando esse comportamento como uma limitação observada da ferramenta/sintaxe utilizada — a credencial final identificada (`admin:password`) foi validada manualmente e está correta, mas o processo de automação, nesse cenário específico, não é 100% confiável sem o ajuste para o módulo `web-form` nativo do Medusa (não testado neste laboratório por limitação de tempo).
 
 ---
 
