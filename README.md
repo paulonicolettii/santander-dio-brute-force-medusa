@@ -143,7 +143,22 @@ medusa -h 192.168.56.101 -U users.txt -P pass.txt -M web-form \
 
 ### Enumeração de usuários
 
-Primeiro, foi realizada a enumeração de usuários do serviço SMB (Samba) rodando no alvo, identificando contas do sistema expostas via protocolo SMB.
+Primeiro, foi realizada a enumeração de usuários do serviço SMB (Samba) rodando no alvo, usando o **enum4linux** — uma ferramenta de enumeração via protocolo SMB/RPC que lista contas do sistema, grupos, política de senha e compartilhamentos expostos.
+
+**Comando utilizado:**
+
+```bash
+enum4linux -a 192.168.56.101 | tee enum4_output.txt
+```
+
+- `-a` → enumeração completa (usuários, grupos, política de senha, compartilhamentos, SO)
+- `| tee enum4_output.txt` → exibe a saída na tela e salva simultaneamente em arquivo, para consulta posterior
+
+**Resultado:** a ferramenta listou, via RID cycling, diversas contas reais do sistema Metasploitable 2, entre elas `msfadmin`, `user`, `postgres`, `backup`, `service`, `sys`, `daemon`, `bin`, `mail`, `sshd`, `proftpd`, `mysql`, `root` e outras contas de serviço do Unix.
+
+![Enumeração de usuários via enum4linux](images/smb/10-enumeracao-usuarios-smb.png)
+
+Com base nessa enumeração, foi selecionado um subconjunto realista de contas (incluindo a conta administrativa `msfadmin`, já conhecida do sistema) para compor a wordlist de usuários usada no ataque:
 
 ```bash
 echo -e "user\nmsfadmin\nservice" > smb_users.txt
@@ -162,7 +177,7 @@ medusa -h 192.168.56.101 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 5
 
 **Resultado:** credencial válida encontrada — `msfadmin:msfadmin`, com acesso administrativo confirmado (`ADMIN$ - Access Allowed`). Diferente do cenário do DVWA, o módulo `smbnt` (nativo do Medusa para SMB) avaliou corretamente cada tentativa, sem apresentar falsos positivos.
 
-![Password spraying em SMB com Medusa](images/smb/10-password-spraying-smb.png)
+![Password spraying em SMB com Medusa](images/smb/11-password-spraying-smb.png)
 
 ### Validação de acesso
 
@@ -183,7 +198,7 @@ ADMIN$       IPC     IPC Service (metasploitable server (Samba 3.0.20-Debian))
 msfadmin     Disk    Home Directories
 ```
 
-![Acesso SMB confirmado via smbclient](images/smb/11-acesso-smb-confirmado.png)
+![Acesso SMB confirmado via smbclient](images/smb/12-acesso-smb-confirmado.png)
 
 ---
 
@@ -243,8 +258,9 @@ msfadmin     Disk    Home Directories
     │   ├── 09-login-dvwa-tela.png
     │   └── 09-login-dvwa-sucesso.png
     └── smb/                      # cenário 3: password spraying em SMB
-        ├── 10-password-spraying-smb.png
-        └── 11-acesso-smb-confirmado.png
+        ├── 10-enumeracao-usuarios-smb.png
+        ├── 11-password-spraying-smb.png
+        └── 12-acesso-smb-confirmado.png
 ```
 
 ---
