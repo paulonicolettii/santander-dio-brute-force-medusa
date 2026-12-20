@@ -134,7 +134,7 @@ Ao investigar a causa, percebeu-se que o módulo `http` do Medusa (usado na sint
 
 Optou-se por manter a sintaxe do comando conforme apresentada no curso, documentando esse comportamento como uma limitação observada da ferramenta/sintaxe utilizada — a credencial final identificada (`admin:password`) foi validada manualmente e está correta, mas o processo de automação, nesse cenário específico, não é 100% confiável sem o ajuste para o módulo `web-form` nativo do Medusa.
 
-Foi realizada uma pesquisa adicional sobre a sintaxe correta do módulo `web-form`, buscando entender como resolver essa inconsistência de forma definitiva. No entanto, por limitação de tempo, não foi possível validar uma solução funcional para incluir neste documento.
+Foi realizada uma pesquisa adicional sobre a sintaxe correta do módulo `web-form`, buscando entender como resolver essa inconsistência de forma definitiva. No entanto, por limitação de tempo, não foi possível dar continuidade aos testes nem validar uma solução funcional para incluir neste documento. Essa investigação fica como ponto de aprendizado a ser aprofundado futuramente.
 
 ---
 
