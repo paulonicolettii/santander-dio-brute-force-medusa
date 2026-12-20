@@ -1,6 +1,6 @@
 # Ataques de Força Bruta com Medusa em Ambiente Controlado (Kali Linux + Metasploitable 2 + DVWA)
 
-Projeto prático desenvolvido como desafio do curso de segurança ofensiva da **DIO (Digital Innovation One)**, com o objetivo de simular ataques de força bruta e password spraying contra serviços vulneráveis (FTP, formulário web DVWA e SMB), em um laboratório isolado, utilizando **Kali Linux** como máquina atacante e **Metasploitable 2** como alvo.
+Projeto prático desenvolvido como desafio do curso de segurança ofensiva da **DIO (Digital Innovation One)**, com o objetivo de simular ataques de força bruta e uma abordagem híbrida de auditoria de credenciais (incluindo password spraying) contra serviços vulneráveis (FTP, formulário web DVWA e SMB), em um laboratório isolado, utilizando **Kali Linux** como máquina atacante e **Metasploitable 2** como alvo.
 
 > ⚠️ **Aviso legal**: todos os testes aqui documentados foram realizados exclusivamente em um ambiente de laboratório isolado (rede *host-only*, sem acesso à internet ou a redes de terceiros), utilizando máquinas virtuais criadas especificamente para fins educacionais. Nenhuma técnica aqui descrita deve ser aplicada contra sistemas sem autorização explícita.
 
