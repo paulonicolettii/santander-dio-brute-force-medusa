@@ -70,7 +70,7 @@ echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 
 ![Criação das wordlists](images/ambiente/06-criacao-wordlists.png)
 
-> As mesmas duas listas foram reaproveitadas tanto no ataque de FTP quanto no DVWA, pois já continham as duas credenciais reais necessárias (`msfadmin`/`msfadmin` para o FTP e `admin`/`password` para o DVWA) — não foi necessário criar wordlists novas para cada serviço. No repositório, elas estão salvas em [`wordlists/ftp/`](wordlists/ftp/) e [`wordlists/dvwa/`](wordlists/dvwa/), uma cópia em cada pasta, para manter a organização por cenário.
+> As mesmas duas listas foram reaproveitadas tanto no ataque de FTP quanto no DVWA, pois já continham as duas credenciais reais necessárias (`msfadmin`/`msfadmin` para o FTP e `admin`/`password` para o DVWA) — não foi necessário criar wordlists novas para cada serviço. No repositório, elas estão salvas em [`wordlists/ftp-dvwa/`](wordlists/ftp-dvwa/), numa pasta só, já que o conteúdo é idêntico nos dois cenários.
 
 ---
 
@@ -242,12 +242,9 @@ msfadmin     Disk    Home Directories
 .
 ├── README.md
 ├── wordlists/
-│   ├── ftp/
-│   │   ├── users.txt              # wordlist de usuários (FTP)
-│   │   └── pass.txt                # wordlist de senhas (FTP)
-│   ├── dvwa/
-│   │   ├── users.txt              # wordlist de usuários (DVWA)
-│   │   └── pass.txt                # wordlist de senhas (DVWA)
+│   ├── ftp-dvwa/
+│   │   ├── users.txt              # wordlist de usuários (FTP e DVWA)
+│   │   └── pass.txt                # wordlist de senhas (FTP e DVWA)
 │   └── smb/
 │       ├── smb_users.txt          # wordlist de usuários (SMB, via enumeração)
 │       └── senhas_spray.txt        # wordlist de senhas (SMB, password spraying)
