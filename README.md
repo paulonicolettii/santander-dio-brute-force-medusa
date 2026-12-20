@@ -72,6 +72,10 @@ echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 
 > As mesmas duas listas foram reaproveitadas tanto no ataque de FTP quanto no DVWA, pois já continham as duas credenciais reais necessárias (`msfadmin`/`msfadmin` para o FTP e `admin`/`password` para o DVWA) — não foi necessário criar wordlists novas para cada serviço. No repositório, elas estão salvas em [`wordlists/ftp-dvwa/`](wordlists/ftp-dvwa/), numa pasta só, já que o conteúdo é idêntico nos dois cenários.
 
+### Metodologia: uma abordagem híbrida de auditoria de credenciais
+
+Neste experimento, foi utilizada uma abordagem híbrida de auditoria de credenciais, combinando listas de usuários e senhas para simular diferentes padrões de tentativa de autenticação. A distribuição das tentativas entre múltiplas contas permite estudar como ataques que não concentram todas as tentativas em um único usuário podem interagir com políticas de bloqueio e monitoramento. Essa abordagem também permite comparar o comportamento de ataques de **força bruta**, **Dictionary Attack** e **Password Spraying** — técnicas que diferem na forma como distribuem as tentativas entre usuários e senhas, e que por isso produzem padrões de ruído e detecção distintos nos cenários testados a seguir.
+
 ---
 
 ## 1️⃣ Força Bruta em FTP
