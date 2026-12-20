@@ -24,15 +24,15 @@ Projeto prático desenvolvido como desafio do curso de segurança ofensiva da **
 
 **Configuração de rede:** VirtualBox, adaptador *Host-Only* (`VirtualBox Host-Only Ethernet Adapter`), isolando o laboratório de qualquer rede externa.
 
-![Visão geral das VMs no VirtualBox](00-visao-geral-virtualbox.png)
-![Configuração de rede - Metasploitable](01-configuracao-rede-metasploitable.png)
-![Configuração de rede - Kali](02-configuracao-rede-kali.png)
+![Visão geral das VMs no VirtualBox](images/ambiente/00-visao-geral-virtualbox.png)
+![Configuração de rede - Metasploitable](images/ambiente/01-configuracao-rede-metasploitable.png)
+![Configuração de rede - Kali](images/ambiente/02-configuracao-rede-kali.png)
 
 ### Teste de conectividade
 
 Antes de iniciar os ataques, foi validada a comunicação entre as duas VMs via `ping`:
 
-![Teste de conectividade entre Kali e Metasploitable](04-conectividade-laboratorio.png)
+![Teste de conectividade entre Kali e Metasploitable](images/ambiente/04-conectividade-laboratorio.png)
 
 ---
 
@@ -44,7 +44,7 @@ Com o alvo acessível, foi realizado um scan de portas e serviços com o Nmap pa
 nmap -sV -p 21,22,80,445,139 192.168.56.101
 ```
 
-![Reconhecimento com Nmap](05-reconhecimento-nmap.png)
+![Reconhecimento com Nmap](images/ambiente/05-reconhecimento-nmap.png)
 
 **Resultado:**
 
@@ -68,7 +68,7 @@ echo -e "user\nmsfadmin\nadmin\nroot" > users.txt
 echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 ```
 
-![Criação das wordlists](06-criacao-wordlists.png)
+![Criação das wordlists](images/ambiente/06-criacao-wordlists.png)
 
 > As mesmas duas listas foram reaproveitadas tanto no ataque de FTP quanto no DVWA, pois já continham as duas credenciais reais necessárias (`msfadmin`/`msfadmin` para o FTP e `admin`/`password` para o DVWA) — não foi necessário criar wordlists novas para cada serviço.
 
@@ -84,7 +84,7 @@ medusa -h 192.168.56.101 -U users.txt -P pass.txt -M ftp -t 6
 
 **Resultado:** o Medusa identificou a credencial válida `msfadmin:msfadmin`.
 
-![Força bruta em FTP com Medusa](07-forca-bruta-ftp-medusa.png)
+![Força bruta em FTP com Medusa](images/ftp/07-forca-bruta-ftp-medusa.png)
 
 **Validação de acesso** (login manual confirmando a credencial encontrada):
 
@@ -94,7 +94,7 @@ ftp 192.168.56.101
 # Password: msfadmin
 ```
 
-![Login manual confirmado no FTP](07-login-ftp.png)
+![Login manual confirmado no FTP](images/ftp/07-login-ftp.png)
 
 ---
 
@@ -114,13 +114,13 @@ medusa -h 192.168.56.101 -U users.txt -P pass.txt -M http \
 
 **Resultado:** o Medusa apontou a credencial válida `admin:password`.
 
-![Força bruta no formulário do DVWA com Medusa](08-forca-bruta-dvwa-medusa-1.png)
-![Força bruta no formulário do DVWA com Medusa (continuação)](08-forca-bruta-dvwa-medusa-2.png)
+![Força bruta no formulário do DVWA com Medusa](images/dvwa/08-forca-bruta-dvwa-medusa-1.png)
+![Força bruta no formulário do DVWA com Medusa (continuação)](images/dvwa/08-forca-bruta-dvwa-medusa-2.png)
 
 **Validação de acesso** (login manual na interface do DVWA):
 
-![Tela de login do DVWA](09-login-dvwa-tela.png)
-![Login confirmado com sucesso no DVWA](09-login-dvwa-sucesso.png)
+![Tela de login do DVWA](images/dvwa/09-login-dvwa-tela.png)
+![Login confirmado com sucesso no DVWA](images/dvwa/09-login-dvwa-sucesso.png)
 
 ### ⚠️ Observação técnica / Troubleshooting
 
@@ -162,7 +162,7 @@ medusa -h 192.168.56.101 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 5
 
 **Resultado:** credencial válida encontrada — `msfadmin:msfadmin`, com acesso administrativo confirmado (`ADMIN$ - Access Allowed`). Diferente do cenário do DVWA, o módulo `smbnt` (nativo do Medusa para SMB) avaliou corretamente cada tentativa, sem apresentar falsos positivos.
 
-![Password spraying em SMB com Medusa](10-password-spraying-smb.png)
+![Password spraying em SMB com Medusa](images/smb/10-password-spraying-smb.png)
 
 ### Validação de acesso
 
@@ -183,7 +183,7 @@ ADMIN$       IPC     IPC Service (metasploitable server (Samba 3.0.20-Debian))
 msfadmin     Disk    Home Directories
 ```
 
-![Acesso SMB confirmado via smbclient](11-acesso-smb-confirmado.png)
+![Acesso SMB confirmado via smbclient](images/smb/11-acesso-smb-confirmado.png)
 
 ---
 
@@ -222,22 +222,29 @@ msfadmin     Disk    Home Directories
 ```
 .
 ├── README.md
-├── users.txt              # wordlist de usuários (FTP/DVWA)
-├── pass.txt                # wordlist de senhas (FTP/DVWA)
-├── 00-visao-geral-virtualbox.png
-├── 01-configuracao-rede-metasploitable.png
-├── 02-configuracao-rede-kali.png
-├── 04-conectividade-laboratorio.png
-├── 05-reconhecimento-nmap.png
-├── 06-criacao-wordlists.png
-├── 07-forca-bruta-ftp-medusa.png
-├── 07-login-ftp.png
-├── 08-forca-bruta-dvwa-medusa-1.png
-├── 08-forca-bruta-dvwa-medusa-2.png
-├── 09-login-dvwa-tela.png
-├── 09-login-dvwa-sucesso.png
-├── 10-password-spraying-smb.png
-└── 11-acesso-smb-confirmado.png
+├── users.txt                    # wordlist de usuários (FTP/DVWA)
+├── pass.txt                      # wordlist de senhas (FTP/DVWA)
+└── images/
+    ├── ambiente/                 # setup do laboratório, rede e reconhecimento
+    │   ├── 00-visao-geral-virtualbox.png
+    │   ├── 01-configuracao-rede-metasploitable.png
+    │   ├── 01-rede-metasploitable.png
+    │   ├── 02-configuracao-rede-kali.png
+    │   ├── 02-rede-kali.png
+    │   ├── 04-conectividade-laboratorio.png
+    │   ├── 05-reconhecimento-nmap.png
+    │   └── 06-criacao-wordlists.png
+    ├── ftp/                      # cenário 1: força bruta em FTP
+    │   ├── 07-forca-bruta-ftp-medusa.png
+    │   └── 07-login-ftp.png
+    ├── dvwa/                     # cenário 2: formulário web (DVWA)
+    │   ├── 08-forca-bruta-dvwa-medusa-1.png
+    │   ├── 08-forca-bruta-dvwa-medusa-2.png
+    │   ├── 09-login-dvwa-tela.png
+    │   └── 09-login-dvwa-sucesso.png
+    └── smb/                      # cenário 3: password spraying em SMB
+        ├── 10-password-spraying-smb.png
+        └── 11-acesso-smb-confirmado.png
 ```
 
 ---
